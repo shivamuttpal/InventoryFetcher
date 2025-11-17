@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Inventory Fetcher API",
+    "description": "Real-time store inventory fetcher API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Fetch Inventory - H&M",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"H&M\",\n  \"storeId\": \"0552\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/fetch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "fetch"]
+        }
+      }
+    },
+    {
+      "name": "Fetch Inventory - UNIQLO",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"brand\": \"UNIQLO\",\n  \"storeId\": \"10008506\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/fetch",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "fetch"]
+        }
+      }
+    },
+    {
+      "name": "Get Latest Inventory - H&M",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory?brand=H&M&storeId=0552",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory"],
+          "query": [
+            {
+              "key": "brand",
+              "value": "H&M"
+            },
+            {
+              "key": "storeId",
+              "value": "0552"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Latest Inventory - UNIQLO",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory?brand=UNIQLO&storeId=10008506",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory"],
+          "query": [
+            {
+              "key": "brand",
+              "value": "UNIQLO"
+            },
+            {
+              "key": "storeId",
+              "value": "10008506"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Inventory History",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/history?brand=H&M&storeId=0552&days=7",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "history"],
+          "query": [
+            {
+              "key": "brand",
+              "value": "H&M"
+            },
+            {
+              "key": "storeId",
+              "value": "0552"
+            },
+            {
+              "key": "days",
+              "value": "7"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Supported Brands",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/brands",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "brands"]
+        }
+      }
+    },
+    {
+      "name": "Get Available Stores - H&M",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/stores?brand=H&M",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "stores"],
+          "query": [
+            {
+              "key": "brand",
+              "value": "H&M"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Available Stores - UNIQLO",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/stores?brand=UNIQLO",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "stores"],
+          "query": [
+            {
+              "key": "brand",
+              "value": "UNIQLO"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cleanup Old Snapshots",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3001/api/inventory/cleanup",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3001",
+          "path": ["api", "inventory", "cleanup"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3001",
+      "type": "string"
+    }
+  ]
+}
