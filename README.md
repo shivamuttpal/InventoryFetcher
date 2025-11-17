@@ -1,6 +1,7 @@
 # Real-Time Store Inventory Fetcher
 
 A production-ready system that fetches real-time store inventory data from retail brands (H&M, UNIQLO) with a clean REST API and React UI.
+Loom Video - (https://www.loom.com/share/e8069e6161204c359ac12ce8b37b416b)
 
 ## 🏗️ Architecture Overview
 
